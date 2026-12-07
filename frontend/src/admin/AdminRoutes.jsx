@@ -44,9 +44,9 @@ function AdminDashboard() {
       <p className="mb-6 text-sm text-muted">All counts are live database counts.</p>
       <Loadable q={q}>{(d) => (
         <>
-          <div className="grid grid-cols-1 overflow-hidden rounded-2xl bg-brown sm:grid-cols-3 sm:divide-x sm:divide-white/10">
+          <div className="grid grid-cols-1 overflow-hidden rounded-2xl bg-panel sm:grid-cols-3 sm:divide-x sm:divide-on-panel/10">
             {totals.map(([label, k]) => (
-              <div key={k} className="px-6 py-5"><p className="font-serif text-5xl text-ivory">{d[k]}</p><p className="mt-1 text-sm text-ivory/65">{label}</p></div>
+              <div key={k} className="px-6 py-5"><p className="font-serif text-5xl text-on-panel">{d[k]}</p><p className="mt-1 text-sm text-on-panel/65">{label}</p></div>
             ))}
           </div>
           <h2 className="mt-10 mb-4 text-2xl">Needs attention</h2>
@@ -188,7 +188,7 @@ function SystemCheck() {
       <H1>System and tool check</H1>
       <p className="mb-3 text-sm text-muted">Detected live on the server, by running each tool's help/version command.</p>
       <Card className="mb-5"><h2 className="text-2xl">Reconstruction tools</h2>
-        <Loadable q={tools}>{(d) => <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-xl bg-brown p-4 font-mono text-xs text-ivory/85">{JSON.stringify(d, null, 2)}</pre>}</Loadable>
+        <Loadable q={tools}>{(d) => <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-xl bg-panel p-4 font-mono text-xs text-on-panel/85">{JSON.stringify(d, null, 2)}</pre>}</Loadable>
       </Card>
       <Card><h2 className="mb-2 text-2xl">AI provider</h2>
         <Loadable q={ai}>{(d) => <>{d.enabled ? <Badge tone="ok">Enabled</Badge> : <Badge tone="warn">Disabled</Badge>}<p className="mt-1 text-sm">{d.message}</p></>}</Loadable>
@@ -231,7 +231,7 @@ export default function AdminRoutes() {
               <ul className="flex gap-1 md:flex-col">
                 {items.map(([to, label, Icon]) => (
                   <li key={to}>
-                    <NavLink end to={`/admin/${to}`} className={({ isActive }) => `flex items-center gap-2.5 whitespace-nowrap rounded-full px-3 py-2 text-sm transition ${isActive ? "bg-brown font-medium text-ivory" : "text-brown-soft hover:bg-cream"}`}>
+                    <NavLink end to={`/admin/${to}`} className={({ isActive }) => `flex items-center gap-2.5 whitespace-nowrap rounded-full px-3 py-2 text-sm transition ${isActive ? "bg-panel font-medium text-on-panel" : "text-brown-soft hover:bg-cream"}`}>
                       <Icon size={16} strokeWidth={1.75} aria-hidden="true" /> {label}
                     </NavLink>
                   </li>

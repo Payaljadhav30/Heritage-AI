@@ -99,7 +99,7 @@ function Coverage({ id }) {
           const a0 = (s.from_deg - 90) * Math.PI / 180, a1 = (s.to_deg - 90) * Math.PI / 180;
           const r = 20 + 80 * (s.cameras / max);
           const path = `M0 0 L${r * Math.cos(a0)} ${r * Math.sin(a0)} A${r} ${r} 0 0 1 ${r * Math.cos(a1)} ${r * Math.sin(a1)} Z`;
-          return <path key={s.from_deg} d={path} fill={s.cameras ? "#b8862f" : "#9b2c22"} fillOpacity={s.cameras ? 0.75 : 0.25} stroke="#fff"><title>{`${s.from_deg}–${s.to_deg}°: ${s.cameras} cameras`}</title></path>;
+          return <path key={s.from_deg} d={path} fill={s.cameras ? "var(--color-gold)" : "var(--color-bad)"} fillOpacity={s.cameras ? 0.75 : 0.25} stroke="var(--color-white)"><title>{`${s.from_deg}-${s.to_deg}°: ${s.cameras} cameras`}</title></path>;
         })}
       </svg>
       <p className="text-center text-xs text-muted">Red sectors have no registered photos.</p>

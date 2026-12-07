@@ -87,10 +87,10 @@ export default function Contribute() {
         </form>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-2xl bg-brown p-6 text-ivory">
-            <ShieldCheck className="text-gold-light" aria-hidden="true" />
-            <h2 className="mt-3 text-xl text-ivory">Reviewed before use</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ivory/75">
+          <div className="rounded-2xl bg-panel p-6 text-on-panel">
+            <ShieldCheck className="text-accent-soft" aria-hidden="true" />
+            <h2 className="mt-3 text-xl text-on-panel">Reviewed before use</h2>
+            <p className="mt-2 text-sm leading-relaxed text-on-panel/75">
               An administrator checks every contribution. GPS data in the photo only <em>suggests</em> a monument; it is never applied automatically.
             </p>
           </div>

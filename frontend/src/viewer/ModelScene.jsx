@@ -2,13 +2,14 @@ import { Component, Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { Bounds, Html, OrbitControls, useBounds, useGLTF, useProgress } from "@react-three/drei";
 import * as THREE from "three";
+import { useIsDark } from "../theme";
 import { PLYLoader } from "three/examples/jsm/loaders/PLYLoader.js";
 
 export const LIGHTING = {
-  daylight: { ambient: 0.6, dir: 1.4, color: "#fff6e6", bg: "#f3ead8" },
-  studio: { ambient: 0.9, dir: 0.8, color: "#ffffff", bg: "#e9e5df" },
-  evening: { ambient: 0.35, dir: 1.1, color: "#ffc78a", bg: "#3e2a1c" },
-  flat: { ambient: 1.6, dir: 0, color: "#ffffff", bg: "#fbf7ef" },
+  daylight: { ambient: 0.6, dir: 1.4, color: "#fff6e6", bg: "#ecebe6", bgDark: "#1c2125" },
+  studio: { ambient: 0.9, dir: 0.8, color: "#ffffff", bg: "#e4e3df", bgDark: "#22292e" },
+  evening: { ambient: 0.35, dir: 1.1, color: "#ffc78a", bg: "#2a2420", bgDark: "#16120f" },
+  flat: { ambient: 1.6, dir: 0, color: "#ffffff", bg: "#f6f5f2", bgDark: "#191e22" },
 };
 
 /** DOM overlay outside the Canvas (drei's <Html> inside a Suspense fallback breaks React 19 unmounting). */
@@ -17,7 +18,7 @@ function LoadOverlay() {
   if (!active) return null;
   return (
     <div role="status" aria-live="polite" className="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <div className="rounded-md bg-ivory/90 px-3 py-2 text-sm text-brown shadow">Loading model… {Math.round(progress)}%</div>
+      <div className="rounded-md bg-ivory/90 px-3 py-2 text-sm text-brown shadow">Loading model {Math.round(progress)}%</div>
     </div>
   );
 }
@@ -108,7 +109,7 @@ function HotspotMarker({ h, index, active, onSelect }) {
         onClick={(e) => { e.stopPropagation(); onSelect(h); }}
         aria-label={`Hotspot ${index + 1}: ${h.title}`}
         aria-pressed={active}
-        className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-bold shadow-md transition ${active ? "scale-125 border-ivory bg-gold text-ivory" : "border-gold bg-ivory text-brown hover:bg-gold-light"}`}
+        className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-bold shadow-md transition ${active ? "scale-125 border-on-panel bg-gold text-on-panel" : "border-gold bg-ivory text-brown hover:bg-gold-light"}`}
       >
         {index + 1}
       </button>
@@ -158,12 +159,13 @@ export default function ModelScene({
 }) {
   const controls = useRef();
   const L = LIGHTING[lighting] || LIGHTING.daylight;
+  const dark = useIsDark();
   const pick = onPick ? (e) => { e.stopPropagation(); onPick({ point: e.point.toArray(), normal: e.face?.normal?.toArray() || [] }); } : undefined;
   return (
     <ViewerErrorBoundary>
       <div className="relative" style={{ height }}>
       <LoadOverlay />
-      <Canvas camera={{ fov: 45, position: [4, 3, 6], near: 0.01, far: 5000 }} style={{ height: "100%", background: L.bg, touchAction: "none" }}
+      <Canvas camera={{ fov: 45, position: [4, 3, 6], near: 0.01, far: 5000 }} style={{ height: "100%", background: dark ? L.bgDark : L.bg, touchAction: "none" }}
         dpr={[1, 2]} gl={{ preserveDrawingBuffer: true }} aria-label="Interactive 3D model">
         <ambientLight intensity={L.ambient} />
         <directionalLight position={[5, 10, 7]} intensity={L.dir} color={L.color} />

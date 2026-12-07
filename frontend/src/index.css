@@ -17,8 +17,60 @@
   --color-warn: #8a5a00;
   --color-bad: #9b2c22;
   --color-info: #2d5373;
+  /* Always-dark panel and the light text that sits on it / on accent buttons. */
+  --color-panel: #1d2226;
+  --color-on-panel: #f6f5f2;
+  --color-white: #ffffff;
+  --color-accent-soft: #f2d9cf;
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: Outfit, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --color-ivory: #121518;
+  --color-cream: #1c2125;
+  --color-parchment: #2c3237;
+  --color-sand: #4a5157;
+  --color-brown: #ecebe6;
+  --color-brown-soft: #c3c7ca;
+  --color-charcoal: #e3e3e0;
+  --color-muted: #9aa1a7;
+  --color-gold: #c4572f;
+  --color-gold-dark: #e8875f;
+  --color-gold-light: #3b2219;
+  --color-ok: #74c483;
+  --color-warn: #e0aa45;
+  --color-bad: #f08174;
+  --color-info: #86b6dc;
+  --color-panel: #22292e;
+  --color-on-panel: #f0eee9;
+  --color-white: #191e22;
+  --color-accent-soft: #e8875f;
+  color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --color-ivory: #121518;
+  --color-cream: #1c2125;
+  --color-parchment: #2c3237;
+  --color-sand: #4a5157;
+  --color-brown: #ecebe6;
+  --color-brown-soft: #c3c7ca;
+  --color-charcoal: #e3e3e0;
+  --color-muted: #9aa1a7;
+  --color-gold: #c4572f;
+  --color-gold-dark: #e8875f;
+  --color-gold-light: #3b2219;
+  --color-ok: #74c483;
+  --color-warn: #e0aa45;
+  --color-bad: #f08174;
+  --color-info: #86b6dc;
+  --color-panel: #22292e;
+  --color-on-panel: #f0eee9;
+  --color-white: #191e22;
+  --color-accent-soft: #e8875f;
+  color-scheme: dark;
 }
 
 html {

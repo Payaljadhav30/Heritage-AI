@@ -10,7 +10,7 @@ import { AskBox, SourceList } from "./MonumentDetail";
 function ToolBtn({ active, children, ...props }) {
   return (
     <button type="button" aria-pressed={active}
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition active:scale-[0.97] ${active ? "bg-brown text-ivory" : "text-brown-soft hover:bg-white"}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition active:scale-[0.97] ${active ? "bg-panel text-on-panel" : "text-brown-soft hover:bg-white"}`}
       {...props}>{children}</button>
   );
 }
@@ -148,7 +148,7 @@ export default function Viewer() {
         </div>
       </div>
       <div className="relative flex min-h-0 flex-1 flex-col md:flex-row">
-        <div ref={wrap} className="relative min-h-[50vh] flex-1 bg-[radial-gradient(ellipse_at_center,_#ffffff_0%,_var(--color-cream)_70%)]">
+        <div ref={wrap} className="relative min-h-[50vh] flex-1 bg-[radial-gradient(ellipse_at_center,_var(--color-white)_0%,_var(--color-cream)_70%)]">
           <ModelScene url={m.display_url} format={m.file_format} hotspots={hotspots} selectedId={selected}
             onSelectHotspot={(h) => setSelected(h.id)} wireframe={wireframe} lighting={lighting} focus={focus}
             onStats={onStats} onPick={onPick} extraMarkers={measure?.points || []} fitKey={m.id} />
@@ -162,11 +162,11 @@ export default function Viewer() {
             </div>
           )}
           {stops.length > 0 && (
-            <div className="absolute bottom-14 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-brown py-1 pl-5 pr-1 text-ivory shadow-xl md:bottom-6">
+            <div className="absolute bottom-14 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-panel py-1 pl-5 pr-1 text-on-panel shadow-xl md:bottom-6">
               <span className="text-sm font-medium">{tour.title}</span>
-              <button className="rounded-full p-2 transition hover:bg-white/10 disabled:opacity-30" aria-label="Previous stop" disabled={tourIdx <= 0} onClick={() => goStop(tourIdx - 1)}><ChevronLeft size={16} /></button>
-              <span className="min-w-10 text-center text-xs text-ivory/70">{tourIdx < 0 ? "Start" : `${tourIdx + 1}/${stops.length}`}</span>
-              <button className="rounded-full bg-gold p-2 transition hover:bg-gold-dark disabled:opacity-30" aria-label="Next stop" disabled={tourIdx >= stops.length - 1} onClick={() => goStop(tourIdx + 1)}><ChevronRight size={16} /></button>
+              <button className="rounded-full p-2 transition hover:bg-on-panel/10 disabled:opacity-30" aria-label="Previous stop" disabled={tourIdx <= 0} onClick={() => goStop(tourIdx - 1)}><ChevronLeft size={16} /></button>
+              <span className="min-w-10 text-center text-xs text-on-panel/70">{tourIdx < 0 ? "Start" : `${tourIdx + 1}/${stops.length}`}</span>
+              <button className="rounded-full bg-gold p-2 transition hover:brightness-110 disabled:opacity-30" aria-label="Next stop" disabled={tourIdx >= stops.length - 1} onClick={() => goStop(tourIdx + 1)}><ChevronRight size={16} /></button>
             </div>
           )}
         </div>

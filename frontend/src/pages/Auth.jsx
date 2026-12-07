@@ -10,13 +10,13 @@ import { Button, Field, Notice, inputCls } from "../components/ui";
 function AuthShell({ title, children, footer }) {
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2 md:py-16">
-      <aside className="hidden flex-col justify-between rounded-3xl bg-brown p-10 text-ivory md:flex">
+      <aside className="hidden flex-col justify-between rounded-3xl bg-panel p-10 text-on-panel md:flex">
         <div>
-          <h2 className="text-4xl leading-tight text-ivory">Learn India's monuments, one element at a time.</h2>
-          <ul className="mt-8 space-y-5 text-ivory/80">
+          <h2 className="text-4xl leading-tight text-on-panel">Learn India's monuments, one element at a time.</h2>
+          <ul className="mt-8 space-y-5 text-on-panel/80">
             {[[Box, "Explore photo-based 3D models"], [BookOpenCheck, "Read source-backed, verified history"], [Camera, "Contribute your own photographs"]].map(([Icon, text]) => (
               <li key={text} className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-gold-light"><Icon size={18} aria-hidden="true" /></span>{text}
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-on-panel/10 text-accent-soft"><Icon size={18} aria-hidden="true" /></span>{text}
               </li>
             ))}
           </ul>

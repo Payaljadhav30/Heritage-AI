@@ -167,7 +167,7 @@ export default function MonumentDetail() {
           {d.summary && <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-brown-soft">{d.summary}</p>}
           <div className="mt-6 flex flex-wrap gap-3">
             {published[0] && (
-              <Link to={`/viewer/${published[0].id}`} className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-medium text-white transition hover:bg-gold-dark active:scale-[0.98]">
+              <Link to={`/viewer/${published[0].id}`} className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-medium text-on-panel transition hover:brightness-110 active:scale-[0.98]">
                 <Box size={18} aria-hidden="true" /> {t("monument.view3d")}
               </Link>
             )}
@@ -206,22 +206,22 @@ export default function MonumentDetail() {
         </section>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <section aria-labelledby="models-h" className="rounded-2xl bg-brown p-6 text-ivory">
-            <h2 id="models-h" className="text-2xl text-ivory">3D models</h2>
-            {models.isLoading ? <div className="mt-4 h-16 rounded bg-white/10" /> : published.length === 0 ? (
-              <p className="mt-3 text-sm text-ivory/70">{t("monument.noModel")}</p>
+          <section aria-labelledby="models-h" className="rounded-2xl bg-panel p-6 text-on-panel">
+            <h2 id="models-h" className="text-2xl text-on-panel">3D models</h2>
+            {models.isLoading ? <div className="mt-4 h-16 rounded bg-on-panel/10" /> : published.length === 0 ? (
+              <p className="mt-3 text-sm text-on-panel/70">{t("monument.noModel")}</p>
             ) : (
-              <ul className="mt-3 divide-y divide-white/10">
+              <ul className="mt-3 divide-y divide-on-panel/10">
                 {published.map((mv) => (
                   <li key={mv.id}>
                     <Link to={`/viewer/${mv.id}`} className="group flex items-center justify-between gap-3 py-3">
                       <span className="min-w-0">
                         <span className="block font-serif text-lg">{mv.label}</span>
-                        <span className="text-xs text-ivory/60">
+                        <span className="text-xs text-on-panel/60">
                           {[mv.kind === "point_cloud" && "Point cloud", `${mv.hotspot_count} hotspot(s)`, mv.origin === "demo_sample" && "Demo sample"].filter(Boolean).join(", ")}
                         </span>
                       </span>
-                      <ArrowRight size={18} className="shrink-0 text-gold-light transition group-hover:translate-x-1" aria-hidden="true" />
+                      <ArrowRight size={18} className="shrink-0 text-accent-soft transition group-hover:translate-x-1" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}

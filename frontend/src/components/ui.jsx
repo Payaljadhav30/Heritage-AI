@@ -3,11 +3,11 @@ import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Info, X } from 
 
 export function Button({ variant = "primary", className = "", ...props }) {
   const styles = {
-    primary: "bg-brown text-ivory hover:bg-brown-soft",
-    gold: "bg-gold text-white hover:bg-gold-dark",
+    primary: "bg-panel text-on-panel hover:bg-panel/90",
+    gold: "bg-gold text-on-panel hover:brightness-110",
     outline: "border border-brown text-brown hover:bg-cream",
     ghost: "text-brown hover:bg-cream",
-    danger: "bg-bad text-ivory hover:opacity-90",
+    danger: "bg-bad text-on-panel hover:opacity-90",
   }[variant];
   return (
     <button

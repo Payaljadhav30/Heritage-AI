@@ -15,8 +15,8 @@ async function downloadPdf(path, name) {
 function Stat({ value, label }) {
   return (
     <div className="px-5 py-4">
-      <p className="font-serif text-4xl text-ivory">{value}</p>
-      <p className="mt-1 text-sm text-ivory/65">{label}</p>
+      <p className="font-serif text-4xl text-on-panel">{value}</p>
+      <p className="mt-1 text-sm text-on-panel/65">{label}</p>
     </div>
   );
 }
@@ -39,7 +39,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-2 divide-white/10 overflow-hidden rounded-2xl bg-brown md:grid-cols-4 md:divide-x">
+      <div className="mt-8 grid grid-cols-2 divide-on-panel/10 overflow-hidden rounded-2xl bg-panel md:grid-cols-4 md:divide-x">
         <Stat value={d.saved_monuments.length} label="Saved monuments" />
         <Stat value={sectionsRead} label="Sections read" />
         <Stat value={d.quiz_history.length} label="Quizzes taken" />

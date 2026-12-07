@@ -38,7 +38,7 @@ export default function Explore() {
   });
 
   const filtered = category || state || params.get("search");
-  const chip = (active) => `rounded-full px-4 py-2 text-sm font-medium transition active:scale-[0.97] ${active ? "bg-brown text-ivory" : "bg-white text-brown-soft ring-1 ring-parchment hover:ring-brown/40"}`;
+  const chip = (active) => `rounded-full px-4 py-2 text-sm font-medium transition active:scale-[0.97] ${active ? "bg-panel text-on-panel" : "bg-white text-brown-soft ring-1 ring-parchment hover:ring-brown/40"}`;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
