@@ -1,0 +1,39 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+backend/media/
+media/
+staticfiles/
+
+# Uploads, reconstruction workspaces, private data
+uploads/
+workspaces/
+reconstruction_runs/
+*.log
+
+# Node / frontend
+node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
