@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { NavLink, Route, Routes } from "react-router-dom";
+import { Link, NavLink, Route, Routes } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { Activity, ArrowRight, Box, Camera, Cpu, FileText, Images, Landmark, LayoutDashboard, ListChecks, Upload, Users as Users2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/client";
 import { Badge, Button, Card, Field, Notice, StatusBadge, fmtDate, inputCls } from "../components/ui";
@@ -12,9 +13,11 @@ import { ImportModel, ModelDetail, Models } from "./Models";
 import { Content, HotspotEditor } from "./Content";
 
 const NAV = [
-  ["", "Dashboard"], ["monuments", "Monuments"], ["collections", "Photo collections"], ["reconstructions", "Reconstructions"],
-  ["models", "3D models"], ["import", "Import model"], ["content", "AI content"], ["quiz", "Quiz approval"],
-  ["contributions", "Contributions"], ["system", "System check"], ["users", "Users"],
+  ["Overview", [["", "Dashboard", LayoutDashboard], ["monuments", "Monuments", Landmark]]],
+  ["Pipeline", [["collections", "Photo collections", Images], ["reconstructions", "Reconstructions", Cpu],
+    ["models", "3D models", Box], ["import", "Import model", Upload]]],
+  ["Review", [["content", "AI content", FileText], ["quiz", "Quiz approval", ListChecks], ["contributions", "Contributions", Camera]]],
+  ["System", [["system", "System check", Activity], ["users", "Users", Users2]]],
 ];
 
 function AdminDashboard() {
@@ -31,18 +34,31 @@ function AdminDashboard() {
     },
   });
   const tiles = [
-    ["Monuments", "monuments"], ["Collections awaiting review", "review"], ["Reconstructions running", "running"],
-    ["Reconstructions failed", "failed"], ["3D model versions", "models"], ["Quiz questions pending", "pendingQ"],
-    ["Contributions pending", "pendingC"],
+    ["Collections awaiting review", "review", "collections"], ["Quiz questions pending", "pendingQ", "quiz"],
+    ["Contributions pending", "pendingC", "contributions"], ["Reconstructions failed", "failed", "reconstructions"],
   ];
+  const totals = [["Monuments", "monuments"], ["3D model versions", "models"], ["Reconstructions running", "running"]];
   return (
     <>
       <H1>Admin dashboard</H1>
-      <p className="mb-4 text-sm text-muted">All counts are live database counts.</p>
+      <p className="mb-6 text-sm text-muted">All counts are live database counts.</p>
       <Loadable q={q}>{(d) => (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {tiles.map(([label, k]) => <Card key={k} className="p-4"><p className="text-sm text-muted">{label}</p><p className="font-serif text-4xl">{d[k]}</p></Card>)}
-        </div>
+        <>
+          <div className="grid grid-cols-1 overflow-hidden rounded-2xl bg-brown sm:grid-cols-3 sm:divide-x sm:divide-white/10">
+            {totals.map(([label, k]) => (
+              <div key={k} className="px-6 py-5"><p className="font-serif text-5xl text-ivory">{d[k]}</p><p className="mt-1 text-sm text-ivory/65">{label}</p></div>
+            ))}
+          </div>
+          <h2 className="mt-10 mb-4 text-2xl">Needs attention</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {tiles.map(([label, k, to]) => (
+              <Link key={k} to={`/admin/${to}`} className={`group flex items-center justify-between rounded-2xl border p-5 transition hover:-translate-y-0.5 ${d[k] ? (k === "failed" ? "border-bad/30 bg-bad/5" : "border-gold/30 bg-gold-light/30") : "border-parchment bg-white"}`}>
+                <span><span className={`block font-serif text-4xl ${d[k] ? (k === "failed" ? "text-bad" : "text-gold-dark") : "text-brown"}`}>{d[k]}</span><span className="text-sm text-muted">{label}</span></span>
+                <ArrowRight size={18} className="text-muted transition group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </>
       )}</Loadable>
     </>
   );
@@ -81,8 +97,8 @@ function Monuments() {
     <>
       <H1 right={<Button onClick={() => setEditing({})}>Add monument</Button>}>Monuments</H1>
       {editing && (
-        <Card className="mb-4 p-4">
-          <h2 className="mb-2 text-xl">{editing.slug ? `Edit ${editing.name}` : "New monument"}</h2>
+        <Card className="mb-6">
+          <h2 className="mb-4 text-2xl">{editing.slug ? `Edit ${editing.name}` : "New monument"}</h2>
           <MonumentForm initial={editing.slug ? editing : null} onDone={() => setEditing(null)} />
           <Button variant="ghost" className="mt-2" onClick={() => setEditing(null)}>Cancel</Button>
         </Card>
@@ -94,7 +110,7 @@ function Monuments() {
             <tr key={m.id} className="border-t border-parchment">
               <td className="py-2">{m.name} {m.is_demo_data && <Badge tone="warn">demo</Badge>}</td><td>{CAT[m.category]}</td><td>{m.state}</td>
               <td><StatusBadge status={m.status} /></td>
-              <td><Button variant="ghost" onClick={async () => setEditing((await api.get(`/monuments/${m.slug}/`)).data)}>Edit</Button></td>
+              <td className="text-right"><Button variant="ghost" className="py-1.5" onClick={async () => setEditing((await api.get(`/monuments/${m.slug}/`)).data)}>Edit</Button></td>
             </tr>))}</tbody>
         </table>
       )}</Loadable>
@@ -111,13 +127,13 @@ function QuizApproval() {
       <H1 right={<select value={status} onChange={(e) => setStatus(e.target.value)} className={inputCls + " w-40"}>{["draft", "approved", "rejected"].map((s) => <option key={s}>{s}</option>)}</select>}>Quiz approval</H1>
       <Notice tone="info">Questions are generated only from verified sections. Learners see a question only after you approve it.</Notice>
       <Loadable q={q}>{(rows) => rows.length ? (
-        <ul className="mt-3 space-y-3">{rows.map((x) => (
-          <Card key={x.id} className="p-4">
-            <p className="text-xs text-muted">From section: {x.source_section_kind} · origin {x.origin}</p>
-            <p className="font-medium">{x.text}</p>
-            <ol className="ml-5 list-[upper-alpha] text-sm">{x.choices.map((c, i) => <li key={i} className={i === x.correct_index ? "font-semibold text-ok" : ""}>{c}</li>)}</ol>
+        <ul className="mt-4 space-y-4">{rows.map((x) => (
+          <Card key={x.id}>
+            <div className="flex flex-wrap gap-2"><Badge>{x.source_section_kind}</Badge><Badge tone="info">{x.origin}</Badge></div>
+            <p className="mt-3 text-lg font-medium text-brown">{x.text}</p>
+            <ol className="mt-2 ml-5 list-[upper-alpha] space-y-1 text-sm">{x.choices.map((c, i) => <li key={i} className={i === x.correct_index ? "font-semibold text-ok" : ""}>{c}</li>)}</ol>
             {x.explanation && <p className="mt-1 text-xs">{x.explanation}</p>}
-            {x.status === "draft" && <div className="mt-2 flex gap-2">
+            {x.status === "draft" && <div className="mt-4 flex gap-2 border-t border-parchment pt-4">
               <Button onClick={() => act.mutate({ url: `/questions/${x.id}/approve/` })}>Approve</Button>
               <Button variant="danger" onClick={() => act.mutate({ url: `/questions/${x.id}/reject/` })}>Reject</Button>
             </div>}
@@ -136,17 +152,18 @@ function Contributions() {
     <>
       <H1 right={<select value={status} onChange={(e) => setStatus(e.target.value)} className={inputCls + " w-40"}>{["pending", "approved", "rejected"].map((s) => <option key={s}>{s}</option>)}</select>}>Contribution moderation</H1>
       <Loadable q={q}>{(rows) => rows.length ? (
-        <div className="grid gap-3 md:grid-cols-2">{rows.map((c) => {
+        <div className="grid gap-5 md:grid-cols-2">{rows.map((c) => {
           const f = form[c.id] || { monument: c.monument || "", reason: "" };
           const set = (k, v) => setForm({ ...form, [c.id]: { ...f, [k]: v } });
           return (
-            <Card key={c.id} className="p-4">
-              <img src={c.photo_url} alt={c.description || "Contributed photo"} className="max-h-60 w-full rounded object-contain" />
-              <p className="mt-2 text-sm"><b>{c.contributor_name || "Anonymous"}</b> · {c.licence || "no licence given"} · {fmtDate(c.created_at)}</p>
-              <p className="text-sm">{c.description}</p>
-              <p className="text-xs text-muted">{c.location_text} {c.gps_lat != null && `· GPS ${c.gps_lat.toFixed(4)}, ${c.gps_lon.toFixed(4)}`}</p>
+            <Card key={c.id} className="overflow-hidden p-0">
+              <img src={c.photo_url} alt={c.description || "Contributed photo"} className="aspect-[4/3] w-full bg-cream object-contain" />
+              <div className="p-5">
+              <p className="text-sm"><b className="text-brown">{c.contributor_name || "Anonymous"}</b>, {c.licence || "no licence given"}<span className="block text-xs text-muted">{fmtDate(c.created_at)}</span></p>
+              <p className="mt-2 text-sm text-brown-soft">{c.description}</p>
+              <p className="mt-1 text-xs text-muted">{c.location_text} {c.gps_lat != null && `(GPS ${c.gps_lat.toFixed(4)}, ${c.gps_lon.toFixed(4)})`}</p>
               {c.suggested_monument_name && <Notice tone="info">GPS suggests: {c.suggested_monument_name} (suggestion only)</Notice>}
-              <div className="mt-2 space-y-2">
+              <div className="mt-4 space-y-2 border-t border-parchment pt-4">
                 <MonumentSelect value={f.monument} onChange={(v) => set("monument", v)} />
                 <input className={inputCls} placeholder="Reason (required to reject)" value={f.reason} onChange={(e) => set("reason", e.target.value)} />
                 <div className="flex gap-2">
@@ -155,6 +172,7 @@ function Contributions() {
                 </div>
               </div>
               {c.history?.length > 0 && <ul className="mt-2 text-xs text-muted">{c.history.map((h, i) => <li key={i}>{h.from_status} → {h.to_status} {h.reason && `: ${h.reason}`} ({fmtDate(h.created_at)})</li>)}</ul>}
+              </div>
             </Card>);
         })}</div>
       ) : <p className="text-sm text-muted">No {status} contributions.</p>}</Loadable>
@@ -169,10 +187,10 @@ function SystemCheck() {
     <>
       <H1>System and tool check</H1>
       <p className="mb-3 text-sm text-muted">Detected live on the server, by running each tool's help/version command.</p>
-      <Card className="mb-4 p-4"><h2 className="text-xl">Reconstruction tools</h2>
-        <Loadable q={tools}>{(d) => <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded bg-cream p-3 text-xs">{JSON.stringify(d, null, 2)}</pre>}</Loadable>
+      <Card className="mb-5"><h2 className="text-2xl">Reconstruction tools</h2>
+        <Loadable q={tools}>{(d) => <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-xl bg-brown p-4 font-mono text-xs text-ivory/85">{JSON.stringify(d, null, 2)}</pre>}</Loadable>
       </Card>
-      <Card className="p-4"><h2 className="text-xl">AI provider</h2>
+      <Card><h2 className="mb-2 text-2xl">AI provider</h2>
         <Loadable q={ai}>{(d) => <>{d.enabled ? <Badge tone="ok">Enabled</Badge> : <Badge tone="warn">Disabled</Badge>}<p className="mt-1 text-sm">{d.message}</p></>}</Loadable>
       </Card>
     </>
@@ -191,7 +209,7 @@ function Users() {
           <tbody>{rows.map((u) => (
             <tr key={u.id} className="border-t border-parchment">
               <td className="py-2">{u.username}</td><td>{u.email}</td>
-              <td><select aria-label={`Role for ${u.username}`} value={u.role} onChange={(e) => act.mutate({ method: "patch", url: `/admin/users/${u.id}/`, data: { role: e.target.value } })} className="rounded border border-sand px-1">
+              <td><select aria-label={`Role for ${u.username}`} value={u.role} onChange={(e) => act.mutate({ method: "patch", url: `/admin/users/${u.id}/`, data: { role: e.target.value } })} className="rounded-lg border border-sand bg-white px-2 py-1 capitalize">
                 {["student", "teacher", "researcher", "contributor", "admin"].map((r) => <option key={r}>{r}</option>)}</select></td>
               <td><input type="checkbox" aria-label={`Active: ${u.username}`} checked={u.is_active} onChange={(e) => act.mutate({ method: "patch", url: `/admin/users/${u.id}/`, data: { is_active: e.target.checked } })} /></td>
               <td>{fmtDate(u.date_joined)}</td>
@@ -204,15 +222,26 @@ function Users() {
 
 export default function AdminRoutes() {
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:flex-row">
-      <nav aria-label="Admin" className="md:w-52 md:shrink-0">
-        <ul className="flex flex-wrap gap-1 md:flex-col">
-          {NAV.map(([to, label]) => (
-            <li key={to}><NavLink end to={`/admin/${to}`} className={({ isActive }) => `block rounded px-3 py-1.5 text-sm ${isActive ? "bg-gold text-ivory" : "hover:bg-cream"}`}>{label}</NavLink></li>
+    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-8 md:flex-row">
+      <nav aria-label="Admin" className="md:sticky md:top-24 md:w-56 md:shrink-0 md:self-start">
+        <div className="flex gap-6 overflow-x-auto pb-2 md:flex-col md:overflow-visible md:pb-0">
+          {NAV.map(([group, items]) => (
+            <div key={group} className="shrink-0">
+              <p className="mb-1 px-3 text-xs font-medium text-muted">{group}</p>
+              <ul className="flex gap-1 md:flex-col">
+                {items.map(([to, label, Icon]) => (
+                  <li key={to}>
+                    <NavLink end to={`/admin/${to}`} className={({ isActive }) => `flex items-center gap-2.5 whitespace-nowrap rounded-full px-3 py-2 text-sm transition ${isActive ? "bg-brown font-medium text-ivory" : "text-brown-soft hover:bg-cream"}`}>
+                      <Icon size={16} strokeWidth={1.75} aria-hidden="true" /> {label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </nav>
-      <main className="min-w-0 flex-1">
+      <main className="admin-main min-w-0 flex-1">
         <Routes>
           <Route index element={<AdminDashboard />} />
           <Route path="monuments" element={<Monuments />} />

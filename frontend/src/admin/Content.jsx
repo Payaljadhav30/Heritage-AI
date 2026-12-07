@@ -26,7 +26,7 @@ function Sources({ monument }) {
       <Loadable q={q}>{(rows) => (
         <ul className="mt-2 space-y-2 text-sm">{rows.map((s) => (
           <li key={s.id} className="rounded border border-parchment p-2">
-            <a href={s.url} target="_blank" rel="noreferrer" className="underline">{s.title}</a> <span className="text-muted">({s.publisher || s.kind}) · {s.passage_count} passages · {s.retrieved_at ? `retrieved ${fmtDate(s.retrieved_at)}` : "not retrieved"}</span>
+            <a href={s.url} target="_blank" rel="noreferrer" className="underline">{s.title}</a> <span className="text-muted">({s.publisher || s.kind}), {s.passage_count} passages, {s.retrieved_at ? `retrieved ${fmtDate(s.retrieved_at)}` : "not retrieved"}</span>
             {s.notes && <p className="text-xs text-muted">{s.notes}</p>}
             <div className="mt-1 flex gap-2">
               <textarea rows={2} className={inputCls} placeholder="Paste a passage from this source" value={passage[s.id] || ""} onChange={(e) => setPassage({ ...passage, [s.id]: e.target.value })} />
@@ -158,10 +158,10 @@ export function HotspotEditor() {
   return (
     <Loadable q={model}>{(m) => (
       <>
-        <Link to={`/admin/models/${id}`} className="text-sm underline">← {m.label}</Link>
+        <Link to={`/admin/models/${id}`} className="inline-flex items-center gap-1 text-sm text-muted hover:text-gold-dark">&larr; {m.label}</Link>
         <H1>Hotspot editor</H1>
         <div className="mb-2 flex flex-wrap gap-2">
-          <Button aria-pressed={placing} onClick={() => { setPlacing(!placing); setScaleMode(false); }}>{placing ? "Click on the model…" : "Add hotspot"}</Button>
+          <Button aria-pressed={placing} onClick={() => { setPlacing(!placing); setScaleMode(false); }}>{placing ? "Click on the model" : "Add hotspot"}</Button>
           <Button variant="ghost" aria-pressed={scaleMode} onClick={() => { setScaleMode(!scaleMode); setPlacing(false); }}>Scale calibration</Button>
         </div>
         {scaleMode && (
@@ -205,7 +205,7 @@ export function HotspotEditor() {
             <Card className="p-3">
               <h2 className="text-lg">Guided tour</h2>
               <p className="text-xs text-muted">Stops follow the hotspot order above.</p>
-              {tour ? <p className="text-sm">{tour.title}: {tour.stops.length} stops · {tour.is_published ? "published" : "draft"}</p> : <p className="text-sm text-muted">No tour yet.</p>}
+              {tour ? <p className="text-sm">{tour.title}: {tour.stops.length} stops, {tour.is_published ? "published" : "draft"}</p> : <p className="text-sm text-muted">No tour yet.</p>}
               <div className="mt-2 flex gap-2">
                 <Button variant="ghost" disabled={!hs.data?.length} onClick={() => {
                   const data = { model_version: id, title: tour?.title || `Tour of ${m.monument_name}`, stop_hotspot_ids: hs.data.map((h) => h.id), is_published: true };

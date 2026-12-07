@@ -46,7 +46,7 @@ export function ImportModel() {
       const r = await api.post("/models/import/", fd);
       toast("Model imported.");
       nav(`/admin/models/${r.data.id}`);
-    } catch (e) { toast(errorMessage(e), "error"); }
+    } catch (e) { toast(errorMessage(e), "bad"); }
     setBusy(false);
   };
   return (
@@ -65,7 +65,7 @@ export function ImportModel() {
           <Field label="Produced on"><input type="date" className={inputCls} {...register("produced_on")} /></Field>
           <div className="sm:col-span-2"><Field label={`Attribution: creator and licence${origin === "demo_sample" ? " (required)" : ""}`}><input className={inputCls} {...register("attribution")} /></Field></div>
           <div className="sm:col-span-2"><Field label="Notes"><textarea rows={2} className={inputCls} {...register("notes")} /></Field></div>
-          <div><Button type="submit" disabled={busy || !monument}>{busy ? "Uploading and converting…" : "Import"}</Button></div>
+          <div><Button type="submit" disabled={busy || !monument}>{busy ? "Uploading and converting" : "Import"}</Button></div>
         </form>
       </Card>
     </>
@@ -114,12 +114,12 @@ function Compare({ m }) {
   const [other, setOther] = useState("");
   const [res, setRes] = useState(null);
   const toast = useToast();
-  const run = () => api.post(`/models/${m.id}/compare/`, { other }).then((r) => setRes(r.data)).catch((e) => toast(errorMessage(e), "error"));
+  const run = () => api.post(`/models/${m.id}/compare/`, { other }).then((r) => setRes(r.data)).catch((e) => toast(errorMessage(e), "bad"));
   return (
     <>
       <div className="flex gap-2">
         <select aria-label="Compare with" className={inputCls + " max-w-xs"} value={other} onChange={(e) => setOther(e.target.value)}>
-          <option value="">Choose another version…</option>
+          <option value="">Choose another version</option>
           {others.data?.filter((o) => o.id !== m.id).map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
         </select>
         <Button disabled={!other} onClick={run}>Compare</Button>
@@ -138,7 +138,7 @@ export function ModelDetail() {
   return (
     <Loadable q={q}>{(m) => (
       <>
-        <Link to="/admin/models" className="text-sm underline">← Models</Link>
+        <Link to="/admin/models" className="inline-flex items-center gap-1 text-sm text-muted hover:text-gold-dark">&larr; Models</Link>
         <H1 right={<StatusBadge status={m.status} />}>{m.label}</H1>
         <Notice tone="info">{m.provenance_text}</Notice>
         <div className="my-3 flex flex-wrap gap-2">

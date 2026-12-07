@@ -85,3 +85,10 @@ body { -webkit-font-smoothing: antialiased; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Admin tables: one consistent look without touching every table's markup. */
+.admin-main table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--color-parchment); border-radius: 1rem; overflow: hidden; font-size: .875rem; }
+.admin-main thead th { background: var(--color-cream); color: var(--color-muted); font-weight: 500; text-align: left; padding: .7rem 1rem; }
+.admin-main tbody td { padding: .7rem 1rem; border-top: 1px solid var(--color-parchment); vertical-align: middle; }
+.admin-main tbody tr:hover td { background: color-mix(in srgb, var(--color-cream) 45%, transparent); }
+.admin-main tbody tr { border-top: 0; }

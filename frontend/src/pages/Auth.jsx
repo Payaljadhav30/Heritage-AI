@@ -4,7 +4,33 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { api, errorMessage } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
-import { Button, Card, Field, Notice, inputCls } from "../components/ui";
+import { BookOpenCheck, Box, Camera } from "lucide-react";
+import { Button, Field, Notice, inputCls } from "../components/ui";
+
+function AuthShell({ title, children, footer }) {
+  return (
+    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2 md:py-16">
+      <aside className="hidden flex-col justify-between rounded-3xl bg-brown p-10 text-ivory md:flex">
+        <div>
+          <h2 className="text-4xl leading-tight text-ivory">Learn India's monuments, one element at a time.</h2>
+          <ul className="mt-8 space-y-5 text-ivory/80">
+            {[[Box, "Explore photo-based 3D models"], [BookOpenCheck, "Read source-backed, verified history"], [Camera, "Contribute your own photographs"]].map(([Icon, text]) => (
+              <li key={text} className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-gold-light"><Icon size={18} aria-hidden="true" /></span>{text}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="lattice mt-10 h-24 rounded-2xl opacity-20" aria-hidden="true" />
+      </aside>
+      <div className="flex flex-col justify-center md:px-8">
+        <h1 className="text-4xl md:text-5xl">{title}</h1>
+        {children}
+        {footer && <p className="mt-6 text-sm text-muted">{footer}</p>}
+      </div>
+    </div>
+  );
+}
 
 export function Login() {
   const { t } = useTranslation();
@@ -23,11 +49,10 @@ export function Login() {
     }
   };
   return (
-    <div className="mx-auto max-w-md px-4 py-14">
-      <Card>
-        <h1 className="text-4xl">{t("auth.loginTitle")}</h1>
+    <AuthShell title={t("auth.loginTitle")}
+      footer={<>No account? <Link to="/register" className="font-medium text-gold-dark hover:underline">Create one</Link></>}>
         {loc.state?.from && <div className="mt-3"><Notice tone="info">Please log in to continue.</Notice></div>}
-        <form className="mt-5 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <form className="mt-8 space-y-5" onSubmit={handleSubmit(onSubmit)} noValidate>
           <Field label={t("auth.username")} error={errors.username && "Required"}>
             <input className={inputCls} autoComplete="username" {...register("username", { required: true })} />
           </Field>
@@ -35,11 +60,9 @@ export function Login() {
             <input type="password" className={inputCls} autoComplete="current-password" {...register("password", { required: true })} />
           </Field>
           {error && <Notice tone="bad">{error}</Notice>}
-          <Button type="submit" className="w-full" disabled={isSubmitting}>{isSubmitting ? "…" : t("auth.loginTitle")}</Button>
+          <Button type="submit" variant="gold" className="w-full py-3" disabled={isSubmitting}>{isSubmitting ? "Logging in" : t("auth.loginTitle")}</Button>
         </form>
-        <p className="mt-4 text-sm text-muted">No account? <Link to="/register" className="underline">Register</Link></p>
-      </Card>
-    </div>
+    </AuthShell>
   );
 }
 
@@ -60,17 +83,16 @@ export function Register() {
     }
   };
   return (
-    <div className="mx-auto max-w-md px-4 py-14">
-      <Card>
-        <h1 className="text-4xl">{t("auth.registerTitle")}</h1>
-        <form className="mt-5 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <AuthShell title={t("auth.registerTitle")}
+      footer={<>Already have an account? <Link to="/login" className="font-medium text-gold-dark hover:underline">Log in</Link></>}>
+        <form className="mt-8 space-y-5" onSubmit={handleSubmit(onSubmit)} noValidate>
           <Field label={t("auth.username")} error={errors.username && "Required"}>
             <input className={inputCls} autoComplete="username" {...register("username", { required: true })} />
           </Field>
           <Field label={t("auth.email")}>
             <input type="email" className={inputCls} autoComplete="email" {...register("email")} />
           </Field>
-          <Field label={t("auth.password")} error={errors.password && "At least 8 characters"} hint="At least 8 characters; not a common password.">
+          <Field label={t("auth.password")} error={errors.password && "At least 8 characters"} hint="At least 8 characters, not a common password.">
             <input type="password" className={inputCls} autoComplete="new-password" {...register("password", { required: true, minLength: 8 })} />
           </Field>
           <Field label={t("auth.role")}>
@@ -82,9 +104,8 @@ export function Register() {
             </select>
           </Field>
           {error && <Notice tone="bad">{error}</Notice>}
-          <Button type="submit" className="w-full" disabled={isSubmitting}>{isSubmitting ? "…" : t("auth.registerTitle")}</Button>
+          <Button type="submit" variant="gold" className="w-full py-3" disabled={isSubmitting}>{isSubmitting ? "Creating account" : t("auth.registerTitle")}</Button>
         </form>
-      </Card>
-    </div>
+    </AuthShell>
   );
 }

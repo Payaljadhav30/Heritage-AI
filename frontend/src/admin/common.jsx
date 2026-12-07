@@ -15,7 +15,7 @@ export function useAct(keys = [], success = "Saved.") {
   return useMutation({
     mutationFn: ({ method = "post", url, data }) => api({ method, url, data }).then((r) => r.data),
     onSuccess: () => { keys.forEach((k) => qc.invalidateQueries({ queryKey: [k] })); if (success) toast(success); },
-    onError: (e) => toast(errorMessage(e), "error"),
+    onError: (e) => toast(errorMessage(e), "bad"),
   });
 }
 
@@ -28,7 +28,7 @@ export function Loadable({ q, children }) {
 export function MonumentSelect({ value, onChange, allowEmpty = true, id }) {
   const q = useList("monuments-admin", "/monuments/");
   return (
-    <select id={id} value={value ?? ""} onChange={(e) => onChange(e.target.value)} className="rounded-md border border-sand bg-white px-2 py-1.5 text-sm">
+    <select id={id} value={value ?? ""} onChange={(e) => onChange(e.target.value)} className="rounded-lg border border-sand bg-white px-3 py-2 text-sm focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none">
       {allowEmpty && <option value="">All monuments</option>}
       {q.data?.map((m) => <option key={m.id} value={m.id}>{m.name}{m.status === "draft" ? " (draft)" : ""}</option>)}
     </select>
@@ -36,5 +36,5 @@ export function MonumentSelect({ value, onChange, allowEmpty = true, id }) {
 }
 
 export const H1 = ({ children, right }) => (
-  <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h1 className="text-3xl">{children}</h1>{right}</div>
+  <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-parchment pb-4"><h1 className="text-3xl md:text-4xl">{children}</h1>{right}</div>
 );

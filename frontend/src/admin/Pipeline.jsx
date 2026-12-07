@@ -76,21 +76,21 @@ export function CollectionDetail() {
       const r = await api.post(`/collections/${id}/photos/`, fd, { onUploadProgress: (e) => setUploading(e.total ? Math.round((100 * e.loaded) / e.total) : null) });
       const rej = r.data.rejected || [];
       toast(`${r.data.accepted?.length ?? 0} accepted${rej.length ? `, ${rej.length} rejected` : ""}.`, rej.length ? "error" : "ok");
-      rej.forEach((x) => toast(`${x.file}: ${x.reason}`, "error"));
+      rej.forEach((x) => toast(`${x.file}: ${x.reason}`, "bad"));
       photos.refetch(); col.refetch();
-    } catch (e) { toast(errorMessage(e), "error"); }
+    } catch (e) { toast(errorMessage(e), "bad"); }
     setUploading(null);
   };
 
-  const analyse = () => api.post(`/collections/${id}/analyse/`, { feature_groups: true }).then((r) => setJobId(r.data.id)).catch((e) => toast(errorMessage(e), "error"));
-  const runPrecheck = () => api.post("/reconstructions/precheck/", { collection: id, profile }).then((r) => setPrecheck(r.data)).catch((e) => toast(errorMessage(e), "error"));
+  const analyse = () => api.post(`/collections/${id}/analyse/`, { feature_groups: true }).then((r) => setJobId(r.data.id)).catch((e) => toast(errorMessage(e), "bad"));
+  const runPrecheck = () => api.post("/reconstructions/precheck/", { collection: id, profile }).then((r) => setPrecheck(r.data)).catch((e) => toast(errorMessage(e), "bad"));
 
   return (
     <Loadable q={col}>{(c) => (
       <>
-        <Link to="/admin/collections" className="text-sm underline">← Collections</Link>
+        <Link to="/admin/collections" className="inline-flex items-center gap-1 text-sm text-muted hover:text-gold-dark">&larr; Collections</Link>
         <H1 right={<StatusBadge status={c.status} />}>{c.title}</H1>
-        <p className="mb-3 text-sm text-muted">{c.monument_name} · {c.photo_count} photos</p>
+        <p className="mb-3 text-sm text-muted">{c.monument_name}, {c.photo_count} photos</p>
         {c.review_reason && <Notice>{c.review_reason}</Notice>}
 
         {c.status !== "approved" && (
@@ -98,7 +98,7 @@ export function CollectionDetail() {
             <h2 className="text-xl">Upload photos</h2>
             <p className="text-xs text-muted">JPEG, PNG or WebP. Each file is verified on the server; originals are kept unchanged.</p>
             <input type="file" multiple accept="image/jpeg,image/png,image/webp" className="mt-2" aria-label="Choose photos" onChange={(e) => e.target.files.length && upload(e.target.files)} />
-            {uploading != null && <p className="mt-1 text-sm" aria-live="polite">Uploading… {uploading}%</p>}
+            {uploading != null && <p className="mt-1 text-sm" aria-live="polite">Uploading {uploading}%</p>}
           </Card>
         )}
 
@@ -126,10 +126,10 @@ export function CollectionDetail() {
                 <img src={p.url} alt={p.original_filename} loading="lazy" className="h-32 w-full object-cover" />
                 <div className="space-y-1 p-2 text-xs">
                   <p className="truncate" title={p.original_filename}>{p.original_filename}</p>
-                  <p className="text-muted">{p.width}×{p.height} · {fmtBytes(p.size_bytes)}</p>
+                  <p className="text-muted">{p.width}×{p.height}, {fmtBytes(p.size_bytes)}</p>
                   {p.analysis ? <>
                     <Badge tone={LABEL_TONE[p.analysis.label]}>{p.analysis.label.replaceAll("_", " ")}</Badge>
-                    <p>Sharpness {p.analysis.blur_variance.toFixed(0)} · brightness {p.analysis.brightness.toFixed(0)}</p>
+                    <p>Sharpness {p.analysis.blur_variance.toFixed(0)}, brightness {p.analysis.brightness.toFixed(0)}</p>
                     {p.analysis.reasons?.map((r) => <p key={r} className="text-muted">{r}</p>)}
                   </> : <p className="italic text-muted">Not analysed</p>}
                   {c.status !== "approved" && <div className="flex gap-1">
@@ -191,8 +191,8 @@ export function Reconstructions() {
             <tr key={r.id} className="border-t border-parchment">
               <td className="py-2"><Link className="underline" to={`/admin/reconstructions/${r.id}`}>{r.id}</Link></td>
               <td>{r.collection_title} <span className="text-muted">({r.monument_name})</span></td><td>{r.profile}</td>
-              <td><StatusBadge status={r.status} /></td><td>{r.result_kind || "—"}</td>
-              <td>{r.registered_images ?? "—"}/{r.image_count}</td><td>{fmtDate(r.created_at)}</td>
+              <td><StatusBadge status={r.status} /></td><td>{r.result_kind || "-"}</td>
+              <td>{r.registered_images ?? "-"}/{r.image_count}</td><td>{fmtDate(r.created_at)}</td>
             </tr>))}</tbody>
         </table>
       ) : <p className="mt-3 text-sm text-muted">No runs yet.</p>}</Loadable>
@@ -212,13 +212,13 @@ export function RunDetail() {
   return (
     <Loadable q={run}>{(r) => (
       <>
-        <Link to="/admin/reconstructions" className="text-sm underline">← Reconstructions</Link>
+        <Link to="/admin/reconstructions" className="inline-flex items-center gap-1 text-sm text-muted hover:text-gold-dark">&larr; Reconstructions</Link>
         <H1 right={<StatusBadge status={r.status} />}>Run #{r.id}: {r.collection_title}</H1>
         <dl className="mb-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
           <div><dt className="text-muted">Profile</dt><dd>{r.profile}</dd></div>
-          <div><dt className="text-muted">Registered</dt><dd>{r.registered_images ?? "—"}/{r.image_count}</dd></div>
-          <div><dt className="text-muted">Peak memory</dt><dd>{r.peak_memory_mb ? `${r.peak_memory_mb.toFixed(0)} MB` : "—"}</dd></div>
-          <div><dt className="text-muted">Result</dt><dd>{r.result_kind || "—"}</dd></div>
+          <div><dt className="text-muted">Registered</dt><dd>{r.registered_images ?? "-"}/{r.image_count}</dd></div>
+          <div><dt className="text-muted">Peak memory</dt><dd>{r.peak_memory_mb ? `${r.peak_memory_mb.toFixed(0)} MB` : "-"}</dd></div>
+          <div><dt className="text-muted">Result</dt><dd>{r.result_kind || "-"}</dd></div>
         </dl>
         {r.failure_reason && <Notice tone={r.status === "failed" ? "bad" : "warn"}>{r.failure_reason}</Notice>}
         <div className="my-3 flex flex-wrap gap-2">
@@ -236,12 +236,12 @@ export function RunDetail() {
               {s.message && <span className="w-full whitespace-pre-wrap text-xs text-muted">{s.message}</span>}
             </li>))}
         </ol>
-        {r.tool_versions && Object.keys(r.tool_versions).length > 0 && <p className="mt-2 text-xs text-muted">Tools: {Object.entries(r.tool_versions).map(([k, v]) => `${k} ${typeof v === "object" ? Object.values(v).filter((x) => typeof x === "string").join(" ") : v}`).join(" · ")}</p>}
+        {r.tool_versions && Object.keys(r.tool_versions).length > 0 && <p className="mt-2 text-xs text-muted">Tools: {Object.entries(r.tool_versions).map(([k, v]) => `${k} ${typeof v === "object" ? Object.values(v).filter((x) => typeof x === "string").join(" ") : v}`).join(", ")}</p>}
         {showLogs && logs.data && (
           <div className="mt-4 space-y-2">
             {logs.data.stages.filter((s) => s.log || s.command).map((s) => (
               <details key={s.name} className="rounded border border-parchment p-2">
-                <summary className="cursor-pointer text-sm">{s.name} (exit {s.exit_code ?? "—"})</summary>
+                <summary className="cursor-pointer text-sm">{s.name} (exit {s.exit_code ?? "-"})</summary>
                 {s.command && <code className="block break-all text-xs">{s.command}</code>}
                 <pre className="mt-1 max-h-80 overflow-auto whitespace-pre-wrap bg-cream p-2 text-xs">{s.log}</pre>
               </details>))}
