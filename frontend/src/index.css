@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #fbf7ef;
-  --color-cream: #f3ead8;
-  --color-parchment: #e9dcc0;
-  --color-sand: #d8c59c;
-  --color-brown: #3e2a1c;
-  --color-brown-soft: #5c4330;
-  --color-charcoal: #2b2b2b;
-  --color-muted: #6b5d50;
-  --color-gold: #a57c2c;
-  --color-gold-dark: #7d5d1f;
-  --color-gold-light: #e6cf98;
+  /* Cool stone neutrals + one sandstone-red accent (Indian laterite/sandstone). Token names kept so every page picks this up. */
+  --color-ivory: #f6f5f2;
+  --color-cream: #ecebe6;
+  --color-parchment: #dcdad3;
+  --color-sand: #b9b6ad;
+  --color-brown: #1d2226;
+  --color-brown-soft: #3a4248;
+  --color-charcoal: #22272b;
+  --color-muted: #5b6268;
+  --color-gold: #b4472a;
+  --color-gold-dark: #8e3519;
+  --color-gold-light: #f2d9cf;
   --color-ok: #2f6b3a;
   --color-warn: #8a5a00;
   --color-bad: #9b2c22;
   --color-info: #2d5373;
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: Outfit, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
 }
 
 html {
@@ -29,8 +30,22 @@ html {
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
   color: var(--color-brown);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
+  font-weight: 600;
 }
+
+body { -webkit-font-smoothing: antialiased; }
+
+/* Subtle jaali-style lattice used where a monument has no photo yet. */
+.lattice {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 9px, color-mix(in srgb, var(--color-gold) 14%, transparent) 10px, transparent 11px);
+  background-size: 28px 28px;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s cubic-bezier(.16,1,.3,1) both; }
 
 :focus-visible {
   outline: 3px solid var(--color-gold);

@@ -4,21 +4,21 @@ import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Info, X } from 
 export function Button({ variant = "primary", className = "", ...props }) {
   const styles = {
     primary: "bg-brown text-ivory hover:bg-brown-soft",
-    gold: "bg-gold text-ivory hover:bg-gold-dark",
+    gold: "bg-gold text-white hover:bg-gold-dark",
     outline: "border border-brown text-brown hover:bg-cream",
     ghost: "text-brown hover:bg-cream",
     danger: "bg-bad text-ivory hover:opacity-90",
   }[variant];
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`}
       {...props}
     />
   );
 }
 
 export function Card({ className = "", ...props }) {
-  return <div className={`rounded-xl border border-parchment bg-white/70 p-5 shadow-sm ${className}`} {...props} />;
+  return <div className={`rounded-2xl border border-parchment bg-white p-6 ${className}`} {...props} />;
 }
 
 const BADGE = {
@@ -188,16 +188,16 @@ export function Field({ label, error, children, hint }) {
   );
 }
 
-export const inputCls = "w-full rounded-md border border-sand bg-white px-3 py-2 text-sm focus:border-gold";
+export const inputCls = "w-full rounded-lg border border-sand bg-white px-3 py-2.5 text-sm text-charcoal placeholder:text-muted transition focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none";
 
 export function ComingSoon({ title }) {
   return (
-    <EmptyState title={`${title} — Coming soon`}>This feature is not implemented yet.</EmptyState>
+    <EmptyState title={`${title}: coming soon`}>This feature is not implemented yet.</EmptyState>
   );
 }
 
 export function fmtBytes(n) {
-  if (!n && n !== 0) return "—";
+  if (!n && n !== 0) return "-";
   const u = ["B", "KB", "MB", "GB"];
   let i = 0;
   while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
@@ -205,5 +205,5 @@ export function fmtBytes(n) {
 }
 
 export function fmtDate(s) {
-  return s ? new Date(s).toLocaleString() : "—";
+  return s ? new Date(s).toLocaleString() : "-";
 }

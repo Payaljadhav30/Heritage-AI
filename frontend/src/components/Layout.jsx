@@ -9,7 +9,7 @@ import { Notice } from "./ui";
 function NavItem({ to, children, onClick }) {
   return (
     <NavLink to={to} onClick={onClick}
-      className={({ isActive }) => `rounded-md px-3 py-2 text-sm font-medium ${isActive ? "bg-cream text-brown" : "text-brown-soft hover:bg-cream"}`}>
+      className={({ isActive }) => `rounded-full px-4 py-2 text-sm font-medium transition ${isActive ? "bg-brown text-ivory" : "text-brown-soft hover:bg-cream"}`}>
       {children}
     </NavLink>
   );
@@ -34,29 +34,29 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="skip-link">Skip to content</a>
-      <header className="sticky top-0 z-40 border-b border-parchment bg-ivory/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-parchment/70 bg-ivory/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link to="/" className="flex items-center gap-2 font-serif text-2xl font-semibold text-brown">
+          <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold text-brown">
             <Landmark className="text-gold" aria-hidden="true" /> Heritage AI
           </Link>
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">{links}</nav>
           <div className="hidden items-center gap-2 md:flex">
             <label className="sr-only" htmlFor="lang">Language</label>
             <select id="lang" value={i18n.language} onChange={(e) => i18n.changeLanguage(e.target.value)}
-              className="rounded-md border border-sand bg-white px-2 py-1 text-sm">
+              className="rounded-full border border-parchment bg-white px-3 py-1.5 text-sm">
               <option value="en">English</option>
               <option value="hi">हिन्दी (partial)</option>
               <option value="mr">मराठी (partial)</option>
             </select>
             {user ? (
               <>
-                <span className="text-sm text-muted">{user.username} · {user.role}</span>
-                <button onClick={logout} className="rounded-md px-3 py-2 text-sm text-brown hover:bg-cream">{t("nav.logout")}</button>
+                <span className="text-sm text-muted"><span className="font-medium text-brown">{user.username}</span> <span className="rounded-full bg-cream px-2 py-0.5 text-xs">{user.role}</span></span>
+                <button onClick={logout} className="rounded-full px-3 py-2 text-sm text-brown hover:bg-cream">{t("nav.logout")}</button>
               </>
             ) : (
               <>
                 <NavItem to="/login">{t("nav.login")}</NavItem>
-                <Link to="/register" className="rounded-md bg-brown px-3 py-2 text-sm text-ivory">{t("nav.register")}</Link>
+                <Link to="/register" className="rounded-full bg-gold px-4 py-2 text-sm font-medium text-white hover:bg-gold-dark">{t("nav.register")}</Link>
               </>
             )}
           </div>
@@ -82,9 +82,10 @@ export default function Layout() {
         )}
       </header>
       <main id="main" className="flex-1"><Outlet /></main>
-      <footer className="border-t border-parchment bg-cream/50">
-        <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-muted">
-          Heritage AI — final-year B.E. project. Seed and AI content is labelled until verified by an administrator.
+      <footer className="mt-12 bg-brown text-ivory/70">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-10 text-sm md:flex-row md:items-center md:justify-between">
+          <span className="font-serif text-lg text-ivory">Heritage AI</span>
+          <span>Final-year B.E. project. Seed and AI content is labelled until verified by an administrator.</span>
         </div>
       </footer>
     </div>

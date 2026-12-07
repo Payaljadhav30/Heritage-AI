@@ -43,7 +43,7 @@ export default function Explore() {
       <form className="mt-6 grid gap-3 md:grid-cols-[1fr_200px_200px]" role="search" onSubmit={(e) => e.preventDefault()}>
         <label className="relative">
           <span className="sr-only">{t("explore.search")}</span>
-          <Search className="pointer-events-none absolute left-3 top-2.5 text-muted" size={18} aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-3 top-3 text-muted" size={18} aria-hidden="true" />
           <input className={`${inputCls} pl-10`} placeholder={t("explore.search")} value={search} onChange={(e) => setSearch(e.target.value)} />
         </label>
         <select aria-label="Category" className={inputCls} value={category} onChange={(e) => update({ category: e.target.value, page: 1 })}>

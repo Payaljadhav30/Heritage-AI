@@ -30,7 +30,7 @@ export default function Contribute() {
       <Card className="p-5">
         <form onSubmit={handleSubmit((v) => send.mutate(v))} className="space-y-4" noValidate>
           <Field label="Photo (JPEG/PNG/WebP)" error={errors.photo && "Choose a photo."}>
-            <input type="file" accept="image/jpeg,image/png,image/webp" {...register("photo", { required: true })} />
+            <input type="file" className="block w-full text-sm text-muted file:mr-4 file:rounded-full file:border-0 file:bg-brown file:px-4 file:py-2 file:text-sm file:font-medium file:text-ivory hover:file:bg-brown-soft" accept="image/jpeg,image/png,image/webp" {...register("photo", { required: true })} />
           </Field>
           <Field label="Monument (optional)">
             <select className={inputCls} {...register("monument")}>
