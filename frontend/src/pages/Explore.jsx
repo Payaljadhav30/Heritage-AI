@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { api } from "../api/client";
 import MonumentCard, { CAT } from "../components/MonumentCard";
 import { CardSkeletons, EmptyState, ErrorState, Pagination, inputCls } from "../components/ui";
@@ -37,30 +37,41 @@ export default function Explore() {
     placeholderData: keepPreviousData,
   });
 
+  const filtered = category || state || params.get("search");
+  const chip = (active) => `rounded-full px-4 py-2 text-sm font-medium transition active:scale-[0.97] ${active ? "bg-brown text-ivory" : "bg-white text-brown-soft ring-1 ring-parchment hover:ring-brown/40"}`;
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-4xl">{t("explore.title")}</h1>
-      <form className="mt-6 grid gap-3 md:grid-cols-[1fr_200px_200px]" role="search" onSubmit={(e) => e.preventDefault()}>
+    <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="text-4xl md:text-5xl">{t("explore.title")}</h1>
+        {q.data && <p className="text-sm text-muted" aria-live="polite">{q.data.count} monument{q.data.count === 1 ? "" : "s"}</p>}
+      </div>
+      <form className="mt-8 grid gap-3 md:grid-cols-[1fr_220px]" role="search" onSubmit={(e) => e.preventDefault()}>
         <label className="relative">
           <span className="sr-only">{t("explore.search")}</span>
-          <Search className="pointer-events-none absolute left-3 top-3 text-muted" size={18} aria-hidden="true" />
-          <input className={`${inputCls} pl-10`} placeholder={t("explore.search")} value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" size={18} aria-hidden="true" />
+          <input className={`${inputCls} rounded-full py-3 pl-11`} placeholder={t("explore.search")} value={search} onChange={(e) => setSearch(e.target.value)} />
         </label>
-        <select aria-label="Category" className={inputCls} value={category} onChange={(e) => update({ category: e.target.value, page: 1 })}>
-          <option value="">{t("explore.allCategories")}</option>
-          {Object.entries(CAT).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
-        <select aria-label="State" className={inputCls} value={state} onChange={(e) => update({ state: e.target.value, page: 1 })}>
+        <select aria-label="State" className={`${inputCls} rounded-full py-3`} value={state} onChange={(e) => update({ state: e.target.value, page: 1 })}>
           <option value="">{t("explore.allStates")}</option>
           {STATES.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
       </form>
-      <div className="mt-8">
+      <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Category">
+        <button type="button" className={chip(!category)} aria-pressed={!category} onClick={() => update({ category: "", page: 1 })}>{t("explore.allCategories")}</button>
+        {Object.entries(CAT).map(([k, v]) => (
+          <button key={k} type="button" className={chip(category === k)} aria-pressed={category === k} onClick={() => update({ category: k, page: 1 })}>{v}</button>
+        ))}
+        {filtered && (
+          <button type="button" className="ml-auto inline-flex items-center gap-1 text-sm text-gold-dark hover:underline"
+            onClick={() => { setSearch(""); setParams({}); }}><X size={14} aria-hidden="true" /> Clear filters</button>
+        )}
+      </div>
+      <div className="mt-10">
         {q.isLoading ? <CardSkeletons /> : q.isError ? <ErrorState error="Could not load monuments." onRetry={q.refetch} /> :
-          q.data.results.length === 0 ? <EmptyState title={t("explore.empty")} /> : (
+          q.data.results.length === 0 ? <EmptyState title={t("explore.empty")} icon={Search}>Try a different name, or clear the filters.</EmptyState> : (
             <>
-              <p className="mb-4 text-sm text-muted" aria-live="polite">{q.data.count} monument(s)</p>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {q.data.results.map((m) => <MonumentCard key={m.id} m={m} />)}
               </div>
               <Pagination page={page} count={q.data.count} onChange={(p) => update({ page: p })} />
