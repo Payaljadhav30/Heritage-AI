@@ -52,7 +52,7 @@ export function ImportModel() {
   return (
     <>
       <H1>Import an external 3D model</H1>
-      <Notice tone="info">Provenance is mandatory. Imported models are always labelled as external or demo samples, never as Heritage AI reconstructions.</Notice>
+      <Notice tone="info">Provenance is mandatory. Imported models are always labelled as external or demo samples, never as Sanskriti Vision reconstructions.</Notice>
       <Card className="mt-3 p-4">
         <form onSubmit={handleSubmit(submit)} className="grid gap-3 sm:grid-cols-2">
           <Field label="Monument"><MonumentSelect value={monument} onChange={setMonument} allowEmpty={false} /></Field>

@@ -1,4 +1,4 @@
-# Heritage AI — Architecture
+# Sanskriti Vision — Architecture
 
 > **Status:** Updated at the end of Stage 8. The repository was empty when work began (see `docs/AUDIT.md`), so the app was built fresh to this design. The photo-collection app is named `photocollections` in code (Python reserves `collections`).
 

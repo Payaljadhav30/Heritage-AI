@@ -75,7 +75,7 @@ export default function Contribute() {
 
           <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm transition ${errors.consent_given ? "border-bad bg-bad/5" : "border-parchment bg-white hover:border-sand"}`}>
             <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[var(--color-gold)]" {...register("consent_given", { required: true })} />
-            <span className="text-brown-soft">I took this photo or have the right to share it, and I agree it may be reviewed and used in Heritage AI under the licence above.</span>
+            <span className="text-brown-soft">I took this photo or have the right to share it, and I agree it may be reviewed and used in Sanskriti Vision under the licence above.</span>
           </label>
           {errors.consent_given && <p className="-mt-3 text-sm text-bad" role="alert">Consent is required.</p>}
 

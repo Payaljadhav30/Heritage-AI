@@ -1,6 +1,6 @@
 # Viva preparation: likely questions and honest answers
 
-**Q1. What does Heritage AI do that a normal 3D gallery does not?**
+**Q1. What does Sanskriti Vision do that a normal 3D gallery does not?**
 It links three things: (1) a photo → 3D pipeline with quality gates, (2) measurable model quality and coverage reports, and (3) learning content where every published fact is tied to a source and verified by a human.
 
 **Q2. How does reconstruction work?**

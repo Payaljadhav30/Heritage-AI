@@ -54,7 +54,7 @@ export default function Layout() {
       <header className="sticky top-0 z-40 border-b border-parchment/70 bg-ivory/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold text-brown">
-            <Landmark className="text-gold" aria-hidden="true" /> Heritage AI
+            <Landmark className="text-gold" aria-hidden="true" /> Sanskriti Vision
           </Link>
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">{links}</nav>
           <div className="hidden items-center gap-2 md:flex">
@@ -103,7 +103,7 @@ export default function Layout() {
       <main id="main" className="flex-1"><Outlet /></main>
       <footer className="mt-12 bg-panel text-on-panel/70">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-10 text-sm md:flex-row md:items-center md:justify-between">
-          <span className="font-serif text-lg text-on-panel">Heritage AI</span>
+          <span className="font-serif text-lg text-on-panel">Sanskriti Vision</span>
           <span>Discover. Explore. Preserve.</span>
         </div>
       </footer>

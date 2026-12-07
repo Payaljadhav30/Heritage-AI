@@ -55,7 +55,7 @@
 //         </div>
 //       </section>
 
-//       <section className="border-y border-parchment bg-white" aria-label="What Heritage AI does">
+//       <section className="border-y border-parchment bg-white" aria-label="What Sanskriti Vision does">
 //         <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-10 px-4 py-14 sm:grid-cols-2">
 //           {STEPS.map(([Icon, title, text]) => (
 //             <div key={title} className="flex gap-4">
@@ -199,7 +199,7 @@ export default function Home() {
 
       <section
         className="border-y border-parchment bg-white"
-        aria-label="What Heritage AI does"
+        aria-label="What Sanskriti Vision does"
       >
         <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-10 px-4 py-14 sm:grid-cols-2">
           {STEPS.map(([Icon, title, text]) => (

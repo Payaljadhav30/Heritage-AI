@@ -6,7 +6,7 @@
 >
 > Paper: Shivottam & Mishra, *Tirtha — An Automated Platform to Crowdsource Images and Create 3D Models of Heritage Sites*, Web3D '23, doi:10.1145/3611314.3615904.
 >
-> **No Tirtha code has been copied into Heritage AI.** This report decides what could be reused and how.
+> **No Tirtha code has been copied into Sanskriti Vision.** This report decides what could be reused and how.
 > **This is not legal advice.** Items marked ⚠ should be confirmed with your project guide or institution.
 
 ## 1. Summary
@@ -27,8 +27,8 @@
 - If you only **read** the code, learn the ideas, and write your own code from scratch, the AGPL does not apply to your code. Ideas and algorithms aren't covered by copyright, only the actual code is.
 - Using a program **as a separate tool** (calling COLMAP as a subprocess, for example) does not make your code AGPL. Each tool keeps its own licence.
 
-What this means for Heritage AI:
-- If we copied even one Tirtha file into the Django backend, the whole Heritage AI web app would have to be released as AGPL-3.0, with source code available to anyone who uses the site.
+What this means for Sanskriti Vision:
+- If we copied even one Tirtha file into the Django backend, the whole Sanskriti Vision web app would have to be released as AGPL-3.0, with source code available to anyone who uses the site.
 - ⚠ Releasing your final-year project under AGPL may be fine (it's open source), but confirm with your guide/institution: some colleges, or your own plans, may need a different licence or keep the code private.
 - A clean-room approach avoids the question entirely. That's what I recommend.
 
@@ -84,7 +84,7 @@ Stack: Django 5.2 (single `tirtha` app), Celery with RabbitMQ, PostgreSQL in pro
 
 ## 6. Clean-room rules for this project
 
-- Don't open Tirtha source files while writing the matching Heritage AI module. Work from this report and from tool documentation (COLMAP, OpenMVS, OpenCV).
+- Don't open Tirtha source files while writing the matching Sanskriti Vision module. Work from this report and from tool documentation (COLMAP, OpenMVS, OpenCV).
 - Don't copy identifiers, comments or structure line by line.
 - Credit Tirtha in `README.md` and the research paper as related work that inspired the design ideas above.
 - If code ever does have to be copied, put it in a separate, clearly marked AGPL module with Tirtha's notices, and first agree with your guide on the licensing consequences in section 2. ⚠
@@ -99,6 +99,6 @@ Stack: Django 5.2 (single `tirtha` app), Celery with RabbitMQ, PostgreSQL in pro
 
 ## 8. Items to confirm with your guide/institution ⚠
 
-1. Is releasing Heritage AI under AGPL-3.0 acceptable, if code reuse ever becomes necessary?
+1. Is releasing Sanskriti Vision under AGPL-3.0 acceptable, if code reuse ever becomes necessary?
 2. Is calling OpenMVS (AGPL) as an external program acceptable for the demo and any public deployment?
 3. How should Tirtha be cited in the paper? Suggested: the Web3D '23 paper plus the repository URLs and commit hashes above.

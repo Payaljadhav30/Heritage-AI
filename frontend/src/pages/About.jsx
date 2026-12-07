@@ -1,9 +1,9 @@
 export default function About() {
   return (
     <div className="prose mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-5xl">About Heritage AI</h1>
+      <h1 className="text-5xl">About Sanskriti Vision</h1>
       <p className="mt-4 text-lg">
-        Heritage AI brings together three things in one platform: 3D reconstruction of monuments from photographs, technical quality
+        Sanskriti Vision brings together three things in one platform: 3D reconstruction of monuments from photographs, technical quality
         checks on those photographs and models, and source-backed learning about architectural elements. It is built for students,
         researchers and heritage organisations.
       </p>

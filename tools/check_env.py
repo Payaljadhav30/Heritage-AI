@@ -1,4 +1,4 @@
-"""Heritage AI environment check (Windows-safe, standard library only; uses psutil if installed).
+"""Sanskriti Vision environment check (Windows-safe, standard library only; uses psutil if installed).
 
 Run from the repository root:
     python tools/check_env.py
