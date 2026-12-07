@@ -12,7 +12,7 @@ Stage 0 — Audit, environment, architecture (in progress, blocked in part)
 | docs/AUDIT.md | **Blocked** — existing project code (backend/frontend on the student's Windows laptop) is not in the GitHub repo yet |
 | docs/env_report.md / tools/check_env.py | **Not done** — must run on the Windows laptop; running it in the cloud session would report the wrong machine |
 | docs/TIRTHA_REUSE_REPORT.md | Not done |
-| docs/ARCHITECTURE.md | Not done |
+| docs/ARCHITECTURE.md | Draft done — must be reconciled with existing code after audit |
 
 ## Decisions
 - One `User` model with a `role` field (visitor/student/teacher/researcher/admin/contributor) — per master prompt A4.
