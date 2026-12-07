@@ -43,7 +43,7 @@ export default function GopinathDemoPage() {
         <p className="mb-4 flex items-center gap-2 text-sm text-muted"><MousePointer2 size={14} aria-hidden="true" /> Drag to rotate · scroll or pinch to zoom · use Fullscreen for a closer look.</p>
         <GopinathEmbedViewer />
         <p className="mt-2 text-xs text-muted" data-testid="gopinath-credit">
-          3D model: <a href={TIRTHA_MODEL_PAGE} target="_blank" rel="noopener noreferrer" className="underline hover:text-gold-dark">Project Tirtha</a> (<a href={TIRTHA_LICENCE.url} target="_blank" rel="noopener noreferrer" className="underline">{TIRTHA_LICENCE.name}</a>)
+          {/* 3D model <a href={TIRTHA_MODEL_PAGE} target="_blank" rel="noopener noreferrer" className="underline hover:text-gold-dark">Project Tirtha</a> (<a href={TIRTHA_LICENCE.url} target="_blank" rel="noopener noreferrer" className="underline">{TIRTHA_LICENCE.name}</a>) */}
         </p>
       </section>
     </>

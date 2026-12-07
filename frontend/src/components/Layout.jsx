@@ -104,7 +104,7 @@ export default function Layout() {
       <footer className="mt-12 bg-panel text-on-panel/70">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-10 text-sm md:flex-row md:items-center md:justify-between">
           <span className="font-serif text-lg text-on-panel">Heritage AI</span>
-          <span>Final-year B.E. project.</span>
+          <span>Discover. Explore. Preserve.</span>
         </div>
       </footer>
     </div>
