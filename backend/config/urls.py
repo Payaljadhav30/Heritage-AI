@@ -9,11 +9,14 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from apps.accounts.views import AdminUserViewSet, MeView, RegisterView
 from apps.jobs.views import JobViewSet
 from apps.monuments.views import MonumentImageViewSet, MonumentViewSet
+from apps.photocollections.views import CollectionViewSet, PhotoViewSet
 
 router = DefaultRouter()
 router.register("monuments", MonumentViewSet, basename="monument")
 router.register(r"monuments/(?P<monument_slug>[-\w]+)/images", MonumentImageViewSet, basename="monument-image")
 router.register("jobs", JobViewSet, basename="job")
+router.register("collections", CollectionViewSet, basename="collection")
+router.register("photos", PhotoViewSet, basename="photo")
 router.register("admin/users", AdminUserViewSet, basename="admin-user")
 
 api = [
