@@ -10,7 +10,7 @@ import { Button, Field, Notice, inputCls } from "../components/ui";
 function AuthShell({ title, children, footer }) {
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2 md:py-16">
-      <aside className="hidden flex-col justify-between rounded-3xl bg-panel p-10 text-on-panel md:flex">
+      <aside className="hidden flex-col justify-center rounded-3xl bg-panel p-10 text-on-panel md:flex">
         <div>
           <h2 className="text-4xl leading-tight text-on-panel">Learn India's monuments, one element at a time.</h2>
           <ul className="mt-8 space-y-5 text-on-panel/80">
@@ -21,7 +21,6 @@ function AuthShell({ title, children, footer }) {
             ))}
           </ul>
         </div>
-        <div className="lattice mt-10 h-24 rounded-2xl opacity-20" aria-hidden="true" />
       </aside>
       <div className="flex flex-col justify-center md:px-8">
         <h1 className="text-4xl md:text-5xl">{title}</h1>
