@@ -5,6 +5,8 @@ import { BookOpenCheck, Camera, Box, ShieldCheck } from "lucide-react";
 import { api } from "../api/client";
 import MonumentCard from "../components/MonumentCard";
 import { CardSkeletons, ErrorState } from "../components/ui";
+import GopinathDemoCard from "../demo/gopinath/GopinathDemoCard"; // GOPINATH DEMO
+import { SHOW_GOPINATH_DEMO } from "../demo/gopinath/config"; // GOPINATH DEMO
 
 export default function Home() {
   const { t } = useTranslation();
@@ -37,6 +39,7 @@ export default function Home() {
       </section>
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <h2 className="mb-6 text-3xl">Monuments</h2>
+        {SHOW_GOPINATH_DEMO && <div className="mb-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><GopinathDemoCard /></div> /* GOPINATH DEMO */}
         {q.isLoading ? <CardSkeletons n={3} /> : q.isError ? <ErrorState error="Could not load monuments." onRetry={q.refetch} /> : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {q.data.results.slice(0, 6).map((m) => <MonumentCard key={m.id} m={m} />)}
