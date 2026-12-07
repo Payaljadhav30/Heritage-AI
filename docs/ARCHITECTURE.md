@@ -1,6 +1,6 @@
 # Heritage AI — Architecture
 
-> **Status:** Draft, written in Stage 0 from the master prompt. The existing code (Django backend and React viewer on the developer's laptop) has **not** been audited yet, because it is not in the repository. After `docs/AUDIT.md` is written, this document must be updated so existing models, routes and APIs are reused, not replaced.
+> **Status:** Updated at the end of Stage 8. The repository was empty when work began (see `docs/AUDIT.md`), so the app was built fresh to this design. The photo-collection app is named `photocollections` in code (Python reserves `collections`).
 
 ## 1. Goals and constraints
 
@@ -47,7 +47,7 @@ Long-running work (image analysis, reconstruction, mesh reports, source retrieva
 |---|---|
 | `accounts` | `User` with a `role` field; registration, JWT login and refresh, role permission classes, `create_demo_admin` command |
 | `monuments` | Monument, category, location, period, publish state, openly licensed images |
-| `collections` | PhotoCollection, Photo (original plus processing copy), approval workflow |
+| `photocollections` | PhotoCollection, Photo (original plus processing copy), approval workflow |
 | `imaging` | Per-photo analysis results, duplicate groups, collection report, feature-match groups |
 | `reconstruction` | ReconstructionRun, stage records, parameters, logs, tool detection, backend interface |
 | `models3d` | ModelVersion (local or external), provenance, file assets, GLB conversion |

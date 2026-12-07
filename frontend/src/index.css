@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fbf7ef;
+  --color-cream: #f3ead8;
+  --color-parchment: #e9dcc0;
+  --color-sand: #d8c59c;
+  --color-brown: #3e2a1c;
+  --color-brown-soft: #5c4330;
+  --color-charcoal: #2b2b2b;
+  --color-muted: #6b5d50;
+  --color-gold: #a57c2c;
+  --color-gold-dark: #7d5d1f;
+  --color-gold-light: #e6cf98;
+  --color-ok: #2f6b3a;
+  --color-warn: #8a5a00;
+  --color-bad: #9b2c22;
+  --color-info: #2d5373;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+}
+
+html {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--color-brown);
+  letter-spacing: 0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  background: var(--color-brown);
+  color: var(--color-ivory);
+  padding: 0.5rem 1rem;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-cream) 0%, var(--color-parchment) 50%, var(--color-cream) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

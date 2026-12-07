@@ -1,0 +1,10 @@
+{
+  "nav.home": "होम",
+  "nav.explore": "खोजें",
+  "nav.about": "परिचय",
+  "nav.login": "लॉग इन",
+  "nav.register": "पंजीकरण",
+  "nav.logout": "लॉग आउट",
+  "common.loading": "लोड हो रहा है…",
+  "common.translationIncomplete": "यह अनुवाद अधूरा है; जिन हिस्सों का अनुवाद नहीं हुआ है, वे अंग्रेज़ी में दिखाए गए हैं।"
+}

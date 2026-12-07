@@ -1,32 +1,35 @@
 # PROJECT_STATE
 
 ## Current stage
-Stage 0 — Audit, environment, architecture (in progress, blocked in part)
+Stage 8 done: all stages implemented, tested in the dev container, documented.
 
-## Status of Stage 0 deliverables
-| File | Status |
-|---|---|
-| .gitignore | Done |
-| .env.example | Done |
-| PROJECT_STATE.md | Done (this file) |
-| docs/AUDIT.md | **Blocked** — existing project code (backend/frontend on the student's Windows laptop) is not in the GitHub repo yet |
-| docs/env_report.md / tools/check_env.py | **Not done** — must run on the Windows laptop; running it in the cloud session would report the wrong machine |
-| docs/TIRTHA_REUSE_REPORT.md | Done — recommendation: copy no Tirtha code, clean-room ideas only |
-| docs/ARCHITECTURE.md | Draft done — must be reconciled with existing code after audit |
+## Done
+- Stage 0: prompt, env check script, audit (repo was empty), Tirtha reuse report (no code copied), architecture.
+- Stage 1: Django foundation, roles, JWT, monuments, DB job queue, seed data, demo admin from env.
+- Stage 2: React frontend (public, learner, admin), i18n (en complete; hi/mr partial).
+- Stage 3: photo upload validation and OpenCV quality analysis, review workflow.
+- Stage 4: COLMAP + OpenMVS CPU pipeline with profiles, resource guard, cancel, retry/resume, logs.
+- Stage 5: GLB conversion, quality, coverage, comparison, import with provenance, publish.
+- Stage 6: hotspots, tours, scale calibration; sources, source-backed AI drafting, verification, Q&A, translation.
+- Stage 7: quizzes with approval, learning dashboard, achievements, PDFs, contributions with moderation.
+- Stage 8: full test runs, browser golden path, permissions probe, secrets scan, docs.
 
-## Decisions
-- One `User` model with a `role` field (visitor/student/teacher/researcher/admin/contributor) — per master prompt A4.
-- `WORKER_MODE=db` default; Celery optional.
-- AI model names and keys only from environment variables.
+## Tests executed (this session, 2026-12-07)
+- Backend: `pytest`: **74 passed**.
+- Frontend: `vitest`: **5 passed**; `npm run build`: OK.
+- Browser (Playwright, Chromium), against live servers: home, explore, protected redirect, login, all 13 admin pages, viewer (real point cloud), hotspot editor, dashboard, contribute. All passed, with 0 console errors after fixes.
+- Real reconstruction: preview OK; standard fell back to a point cloud (OpenMVS densify abort). See docs/RECONSTRUCTION_RESULTS.md.
 
 ## Known issues
-- GitHub repo `payaljadhav30/heritage-ai` had no commits before this session; existing code must be pushed before audit.
+- OpenMVS v2.3.0 dev build aborts in DensifyPointCloud (`buffer overflow detected`). Meshing is unverified.
+- Seed monument facts are minimal and unverified; Wikipedia and UNESCO were unreachable from the dev container.
+- The sample gateway GLB from the brief is not in the repo; import it via Admin → Import model as `demo_sample` with attribution.
+- The student's laptop code was never pushed; this repo is a fresh build.
+- No real AI provider was called (stub in tests).
+- The model-viewer chunk is about 1.1 MB; it is lazy-loaded only when AR is opened.
 
 ## Next steps
-1. Push the existing project from the laptop to GitHub (exclude .env, db.sqlite3, node_modules, venv, media).
-2. Write docs/AUDIT.md from the real code.
-3. Run tools/check_env.py on the laptop.
-4. Tirtha reuse report and architecture doc.
-
-## Tests executed
-None yet.
+1. Run `tools/check_env.py` on the Windows laptop and commit docs/env_report.md.
+2. Install COLMAP/OpenMVS on the laptop (or WSL2) and repeat a standard run.
+3. Configure an AI provider in .env, draft and verify content for the 5 seed monuments.
+4. Record a demo video of the golden path.
